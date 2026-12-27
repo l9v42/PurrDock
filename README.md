@@ -4,6 +4,10 @@
 
 **Run local models. Review code changes. Keep your workspace on your computer.**
 
+**[Windows setup](https://github.com/l9v42/PurrDock/releases/download/v0.2.0/PurrDock-windows-x64-setup.exe)** · [Windows ZIP](https://github.com/l9v42/PurrDock/releases/download/v0.2.0/PurrDock-windows-x64.zip) · [Apple silicon](https://github.com/l9v42/PurrDock/releases/download/v0.2.0/PurrDock-macos-arm64.zip) · [Mac Intel](https://github.com/l9v42/PurrDock/releases/download/v0.2.0/PurrDock-macos-x64.zip) · [Linux x64](https://github.com/l9v42/PurrDock/releases/download/v0.2.0/PurrDock-linux-x64.tar.gz)
+
+[Preview 0.2.0 · Checksums and installation notes](https://github.com/l9v42/PurrDock/releases/tag/v0.2.0) · Unsigned builds
+
 [Releases](https://github.com/l9v42/PurrDock/releases) · [Community Workshop](#community-workshop) · [Discussions](https://github.com/l9v42/PurrDock/discussions) · [Report an issue](https://github.com/l9v42/PurrDock/issues/new)
 
 [![Watch the PurrDock launch film](media/preview.gif)](https://github.com/l9v42/PurrDock/releases/download/tours/PurrDock-Launch.mp4)
