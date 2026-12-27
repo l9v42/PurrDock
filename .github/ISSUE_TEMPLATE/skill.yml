@@ -1,0 +1,41 @@
+name: Share a skill
+description: Propose text instructions for the community gallery
+title: "[Skill] "
+labels: [skill]
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Omit private paths, secrets, customer information and internal code. Maintainers review a snapshot before inclusion.
+  - type: input
+    id: name
+    attributes:
+      label: Skill name
+      placeholder: meeting-actions
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What does it help someone do?
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Instructions in plain text
+      description: No executable scripts, external installers, credentials or automatic permissions.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Sample input and expected result
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Publication permission
+      options:
+        - label: I have the right to publish this text and allow PurrDock to distribute it with credit in the community gallery.
+          required: true
