@@ -18,16 +18,16 @@ PurrDock brings a model library, a chat and a project editor to one desktop wind
 
 ## Download PurrDock
 
-[**Get PurrDock 0.3.1**](https://l9v42.github.io/PurrDock/#downloads) or choose a file below.
+[**Get PurrDock 0.4.0**](https://l9v42.github.io/PurrDock/#downloads) or choose a file below.
 
 | Platform | Installer | Archive |
 | --- | --- | --- |
-| Windows x64 | [Setup wizard](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-windows-x64-setup.exe) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-windows-x64.zip) |
-| macOS · Apple silicon | [Apple silicon PKG](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-macos-arm64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-macos-arm64.zip) |
-| macOS · Intel | [Intel PKG](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-macos-x64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-macos-x64.zip) |
-| Ubuntu 24.04 x64 | [DEB package](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-linux-x64.deb) | [Linux tar.gz](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-linux-x64.tar.gz) |
+| Windows x64 | [Setup wizard](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-windows-x64-setup.exe) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-windows-x64.zip) |
+| macOS · Apple silicon | [Apple silicon PKG](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-macos-arm64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-macos-arm64.zip) |
+| macOS · Intel | [Intel PKG](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-macos-x64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-macos-x64.zip) |
+| Ubuntu 24.04 x64 | [DEB package](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-linux-x64.deb) | [Linux tar.gz](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-linux-x64.tar.gz) |
 
-These are unsigned preview builds. The macOS apps have no Apple notarization. Compare your download with its SHA-256 file on the [release page](https://github.com/l9v42/PurrDock/releases/tag/v0.3.1). The Windows installer needs WebView2. Inference engines, weights and optional tools are separate downloads. Availability depends on your platform, hardware and model.
+These are unsigned preview builds. The macOS apps have no Apple notarization. Compare your download with its SHA-256 file on the [release page](https://github.com/l9v42/PurrDock/releases/tag/v0.4.0). The Windows installer needs WebView2. Inference engines, weights and optional tools are separate downloads. Availability depends on your platform, hardware and model.
 
 <details>
 <summary><strong>Install, update or repair PurrDock</strong></summary>
@@ -36,7 +36,7 @@ These are unsigned preview builds. The macOS apps have no Apple notarization. Co
 - **Mac** · In **About This Mac**, look for **Chip** (Apple silicon) or **Processor** (Intel). The matching PKG installs PurrDock in Applications. macOS may block this unsigned preview.
 - **Ubuntu 24.04** · From the directory containing the DEB, run `sudo apt install ./PurrDock-linux-x64.deb`. Open PurrDock from Applications or run `purrdock` in a desktop terminal.
 
-To check a download, compare its SHA-256 with the matching `.sha256` file from the [release](https://github.com/l9v42/PurrDock/releases/tag/v0.3.1). Use `Get-FileHash` in Windows PowerShell, `shasum -a 256` on macOS or `sha256sum` on Ubuntu, followed by the filename.
+To check a download, compare its SHA-256 with the matching `.sha256` file from the [release](https://github.com/l9v42/PurrDock/releases/tag/v0.4.0). Use `Get-FileHash` in Windows PowerShell, `shasum -a 256` on macOS or `sha256sum` on Ubuntu, followed by the filename.
 
 </details>
 
@@ -52,7 +52,7 @@ To check a download, compare its SHA-256 with the matching `.sha256` file from t
 
 ## From a request to a file
 
-Open **Code** and choose a project. Start in an empty folder, open an existing one or clone a GitHub repository locally with Git. To try a change separately, isolate the latest commit of a supported repository. The copy leaves your uncommitted changes behind and has no remote.
+Open **Code** with an existing folder or clone a GitHub repository locally. In **Auto**, a request for a new program can start a project on your Desktop. Stay in the same conversation for follow-up edits. To try a change separately, isolate the latest commit of a supported repository. The copy leaves your uncommitted changes behind and has no remote.
 
 Try these messages in order with a compatible local model.
 
@@ -60,7 +60,11 @@ Try these messages in order with a compatible local model.
 
 > Read timer.py and change that function to support hours. Keep the existing function name.
 
-Open **Tool calls** for file names, actions, outcomes and timings. Open **Editor** to inspect the saved file. A file readback confirms what reached disk. A syntax check does not exercise the behavior of a program.
+Open **Tool calls** to see what the agent read, wrote and checked. Inspect the result in **Editor**. To verify the behavior, ask for a test and run it in a trusted project.
+
+> Add a test for 3,661 seconds and run the tests.
+
+You can also ask for two independent reviews. The local model looks for logic errors and missing test cases in separate passes. In **Code**, direct requests to run a supported project script or test suite can work with the model stopped. The transcript shows the command result, including failures. Stop an active task from the conversation.
 
 | [![PurrDock showing the verified write and Python syntax check](media/changes-0.3.0.png)](media/changes-0.3.0.png) | [![The saved timer.py open in the built-in editor](media/editor-0.3.0.png)](media/editor-0.3.0.png) |
 | --- | --- |
@@ -78,11 +82,13 @@ Open **Tool calls** for file names, actions, outcomes and timings. Open **Editor
 Use Auto only in projects you trust. Project tests can execute code with your account's permissions. Windows controls and VirtualBox require separate setup. Multiple model reviews run sequentially on the active model. The `/persistent` command increases the step budget for a longer request.
 
 <details>
-<summary>Engines, compatible servers and the optional OpenCode adapter</summary>
+<summary>Local engines, server connections and OpenCode</summary>
 
-PurrDock can manage supported builds of Basalt, Colibri and llama.cpp. Connect a compatible local endpoint for other engines such as Ollama, LM Studio or Swift. Connected servers begin in chat mode. Only enable project access for a server you trust. A local endpoint may forward requests elsewhere.
+Open **Engines** to see installed versions, model formats and startup controls. On Windows, the catalog covers Basalt, Colibri, llama.cpp, Swift, Ollama, KoboldCpp, Lemonade, LocalAI, llamafile and mistral.rs. Availability varies by platform and hardware. Swift is experimental and needs compatible RadixArk weights. Keep .basalt files on Basalt. Model loading shows the current stage and a percentage when the engine reports one.
 
-On Windows, with a supported global installation of the [OpenCode CLI](https://opencode.ai/docs/), a PurrDock-managed Basalt model and an open project, choose **Code → mode menu → Project agent → OpenCode**. PurrDock runs the CLI in the background on a limited text copy, validates proposed changes and applies the current review policy. The adapter does not provide an unrestricted shell. Documents, images, desktop controls and other specialized tasks still use PurrDock's own tools.
+You can also connect an existing local endpoint such as LM Studio. Connected servers begin in chat mode. Only enable project access for a server you trust. A local endpoint may forward requests elsewhere.
+
+On Windows, install [OpenCode](https://opencode.ai/docs/) from **Updates** or use a compatible installation. With a PurrDock-managed Basalt model, **Code** automatically sends eligible text tasks to OpenCode. It works in a temporary project copy of up to 5 MiB. PurrDock checks the proposed edits, saves backups and reads the files back. The built-in tools handle supported program launches, tests, documents and desktop actions. The activity log identifies which tools ran.
 
 </details>
 
@@ -92,7 +98,7 @@ On Windows, with a supported global installation of the [OpenCode CLI](https://o
 
 Open **Skills** from the sidebar or the message box. The included selection has 18 skills, with six from [Matt Pocock](https://github.com/mattpocock/skills). The GitHub tab starts with 42 entries. Search public repositories by keyword, repository name or GitHub link.
 
-Read the instructions and the license, install the text locally, then enable it in your library. Skills can guide a reply or task. They cannot grant permissions. Upstream scripts and companion files are excluded, so some third-party skills have limited functionality. In **Updates**, compare changes before updating a skill or restoring an earlier copy. Star ratings stay local.
+Read the instructions and the license before you install a skill. In the message box, choose **Skills** to search and apply one to a request. Look for its name on the reply. Uninstall a local import from the library or restore it later with activation turned off. Built-in skills can be disabled. A skill cannot grant permissions. Upstream scripts and companion files are excluded, so some third-party skills have limited functionality. In **Updates**, compare changes before updating a skill or restoring an earlier copy. Star ratings stay local.
 
 [Propose a skill](https://github.com/l9v42/PurrDock/issues/new?template=skill.yml) · [Vote on proposals](https://github.com/l9v42/PurrDock/issues?q=is%3Aissue+label%3Askill) · [See the reviewed list](workshop.json)
 
