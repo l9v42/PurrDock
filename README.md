@@ -1,64 +1,93 @@
 <div align="center">
 
-<img src="media/cat.png" width="104" alt="Tommy waving from behind a laptop">
+<img src="media/cat.png" width="92" alt="Tommy, the PurrDock companion">
 
 # PurrDock
 
-**One workspace for local models, conversations and code.**
+**Run a local model. Give it a project. See exactly what changed.**
 
-[Watch the 80-second film](https://l9v42.github.io/PurrDock/) · [Get the desktop preview](https://github.com/l9v42/PurrDock/releases/tag/v0.2.5) · [Community skills](#community-skills) · [Discussions](https://github.com/l9v42/PurrDock/discussions)
+[Download the preview](#download-purrdock) · [▶ Watch the 80-second tour](https://l9v42.github.io/PurrDock/) · [Find a skill](#skills-from-github) · [Join the discussion](https://github.com/l9v42/PurrDock/discussions)
 
-[![Play the narrated PurrDock tour in your browser](media/poster.jpg)](https://l9v42.github.io/PurrDock/)
+[![Play the 80-second PurrDock desktop tour](media/poster-0.3.0.jpg)](https://l9v42.github.io/PurrDock/)
 
-[Watch with English captions](https://l9v42.github.io/PurrDock/) · [Video file in this repository](media/PurrDock-0.2.4.mp4)
+[Setup · 0:04](https://l9v42.github.io/PurrDock/#t=4) &nbsp; [Models · 0:12](https://l9v42.github.io/PurrDock/#t=12) &nbsp; [Reasoning · 0:28](https://l9v42.github.io/PurrDock/#t=28) &nbsp; [Code · 0:44](https://l9v42.github.io/PurrDock/#t=44) &nbsp; [Skills · 1:00](https://l9v42.github.io/PurrDock/#t=60)
 
 </div>
 
-## Download the desktop preview
+PurrDock brings a model library, a chat and a project editor to one desktop window. Choose a folder, ask a question about its contents, then ask for a change. The conversation keeps the project, the edits and the checks together.
 
-| Platform | Version 0.2.5 |
+## Download PurrDock
+
+The tour shows **PurrDock 0.3.0**. Its installers are undergoing final checks. The current public preview below is 0.2.5. Some features shown in the tour are new in 0.3.0.
+
+| Platform | Preview 0.2.5 |
 | --- | --- |
-| Windows x64 | [Setup wizard](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-windows-x64-setup.exe) or [portable ZIP](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-windows-x64.zip) |
-| macOS | [Apple silicon](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-macos-arm64.zip) or [Intel](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-macos-x64.zip) |
+| Windows x64 | [Setup wizard](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-windows-x64-setup.exe) · [Portable ZIP](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-windows-x64.zip) |
+| macOS | [Apple silicon](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-macos-arm64.zip) · [Intel](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-macos-x64.zip) |
 | Linux x64 | [Compressed archive](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-linux-x64.tar.gz) |
 
-These preview builds are unsigned. The macOS apps are not notarized. Compare your download with the matching SHA-256 file on the [release page](https://github.com/l9v42/PurrDock/releases/tag/v0.2.5). Model weights and inference engines are separate downloads. Platform and GPU support vary by engine.
+These are unsigned preview builds. The macOS apps have no Apple notarization. Compare your download with its SHA-256 file on the [release page](https://github.com/l9v42/PurrDock/releases/tag/v0.2.5). The Windows installer needs WebView2. Inference engines, weights and optional tools are separate downloads. Availability depends on your platform, hardware and model.
 
-## Your first conversation
+## Start with a model
 
-![PurrDock in English, with the local project picker and Web switch](media/home.jpg)
+1. Open **Library**. Register a model you already have, browse Hugging Face or connect a local server. Check the engine, file format and free space before downloading. Supported transfers can resume and verify checksums.
+2. Start a model. Select the model name below the message box to change reasoning or review the context window. The maximum a model supports can exceed what fits on your computer. Long context takes more time and memory.
+3. Type your request. Expand the live monitor to see speed, first token, memory and elapsed time. An ≈ marks an estimate. Use **Updates** to check available versions of the app and supported engines.
 
-1. Choose a compatible engine during setup or open **Library** to connect to a local server. PurrDock supports Basalt, Colibri and llama.cpp where available, plus compatible local OpenAI endpoints.
-2. Register a model you already have or compare models and disk space in **Discover models**. Start the selected model.
-3. Use **+** for an image, up to eight UTF-8 documents or a project folder. Use **Choose a project** to create a workspace or clone a GitHub repository locally with Git. Cloning never pushes your changes.
-4. Type the request in your own words. Try *Create a website about Moldova on my desktop*. PurrDock creates a fresh folder, writes the page and reads it back. In **Code**, pick a project and try *Create a browser game with moving targets*. PurrDock saves a new HTML file in that project. If the name is taken, it adds a number. Opening the folder and running the result are separate actions.
-
-| ![Selecting an existing project or starting a new one](media/projects.jpg) | ![PurrDock in the night theme](media/night.jpg) |
+| [![PurrDock in the light theme](media/finish-0.3.0.png)](media/finish-0.3.0.png) | [![PurrDock in the night theme](media/ready-0.3.0.png)](media/ready-0.3.0.png) |
 | --- | --- |
-| **Separate projects** keep their own conversations and drafts. | **Day and night** themes, an animated companion and English, French and Romanian controls. |
+| **Chat** · Write, explain a topic or attach an image with a vision model. | **Your workspace** · Switch themes and use English, French or Romanian. |
 
-## See what the model actually did
+## From a request to a file
 
-Expand the live monitor to see generation speed, first token, elapsed time, RAM, VRAM and processor usage. A leading ≈ marks an estimate. Open the file preview during a build to see the streamed output. File verification compares the bytes on disk with the generated document. It does not test the generated program.
+Open **Code** and choose a project. Start in an empty folder, open an existing one or clone a GitHub repository locally with Git. To try a change separately, isolate the latest commit of a supported repository. The copy leaves your uncommitted changes behind and has no remote.
 
-Use a local model with tool support. Ask it to read a file, inspect a project or check a change. Expand **Tool calls** to see actions, paths, outcomes and timings. Desktop file access is scoped to the current request. A project folder is read on demand. Proposed edits and project checks need your approval. Running a check can execute project code with your account's permissions.
+Try these messages in order with a compatible local model.
 
-For a longer task, type **/persistent** followed by the goal and review the step limit. Windows control is optional and limited to supported actions. VirtualBox requires its own installation and a guest image. A virtual machine request opens setup for review.
+> Create a Python file named timer.py with a function that formats seconds as minutes and seconds. Check its syntax.
 
-Use **Web** for the current conversation or explicitly ask for a web search. Searches send the individual query to Bing. Reading a public URL contacts the destination. Model downloads, GitHub actions and connected endpoints can also use the network.
+> Read timer.py and change that function to support hours. Keep the existing function name.
 
-## Community skills
+Open **Tool calls** for file names, actions, outcomes and timings. Open **Editor** to inspect the saved file. A file readback confirms what reached disk. A syntax check does not exercise the behavior of a program.
 
-![Optional skills with author and category filters](media/skills.jpg)
+| [![PurrDock showing the verified write and Python syntax check](media/changes-0.3.0.png)](media/changes-0.3.0.png) | [![The saved timer.py open in the built-in editor](media/editor-0.3.0.png)](media/editor-0.3.0.png) |
+| --- | --- |
+| **Trace the work** · Expand each step, including failed attempts. | **Inspect the result** · Read, search and edit the project in place. |
 
-[Propose a skill](https://github.com/l9v42/PurrDock/issues/new?template=skill.yml) · [Browse proposals](https://github.com/l9v42/PurrDock/issues?q=is%3Aissue+label%3Askill) · [Read the reviewed catalog](workshop.json)
+### Choose how the agent works
 
-The local selection has 18 skills, including six from [Matt Pocock’s collection](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194). The GitHub catalog starts with six PurrDock guides. A bundled copy keeps those guides available offline.
+| Mode | Behavior |
+| --- | --- |
+| Answer | Reply without taking actions. |
+| Plan | Read the project and propose a plan without changing files. |
+| Review | Ask before applying eligible changes. |
+| Auto | Run enabled tools, including eligible edits and checks, without a prompt for each step. |
 
-Preview a skill, install it, then enable it in your local library. Skills add instructions and cannot grant permissions. One-to-five-star ratings stay local. Vote on community proposals with a 👍 on GitHub. Maintainers review a snapshot before including it in the catalog.
+Use Auto only in projects you trust. Project tests can execute code with your account's permissions. Windows controls and VirtualBox require separate setup. Multiple model reviews run sequentially on the active model. The `/persistent` command increases the step budget for a longer request.
 
-## About this repository
+<details>
+<summary>Engines, compatible servers and the optional OpenCode adapter</summary>
 
-The desktop implementation is maintained privately. This repository hosts downloads, documentation, the film and community contributions. The film shows version 0.2.4 with demonstration data and a rendered installer sequence. Example performance readings are illustrative.
+PurrDock can manage supported builds of Basalt, Colibri and llama.cpp. Connect a compatible local endpoint for other engines such as Ollama, LM Studio or Swift. Connected servers begin in chat mode. Only enable project access for a server you trust. A local endpoint may forward requests elsewhere.
 
-[Report a problem](https://github.com/l9v42/PurrDock/issues/new) with your OS, engine, model format and steps to reproduce it. Please remove private paths, credentials, personal conversations and sensitive files.
+On Windows, with a supported global installation of the [OpenCode CLI](https://opencode.ai/docs/), a PurrDock-managed Basalt model and an open project, choose **Code → mode menu → Project agent → OpenCode**. PurrDock runs the CLI in the background on a limited text copy, validates proposed changes and applies the current review policy. The adapter does not provide an unrestricted shell. Documents, images, desktop controls and other specialized tasks still use PurrDock's own tools.
+
+</details>
+
+## Skills from GitHub
+
+[![Searching for a skill in the GitHub gallery](media/skills-0.3.0.png)](media/skills-0.3.0.png)
+
+Open **Skills** from the sidebar or the message box. The included selection has 18 skills, with six from [Matt Pocock](https://github.com/mattpocock/skills). The GitHub tab starts with 42 entries. Search public repositories by keyword, repository name or GitHub link.
+
+Read the instructions and the license, install the text locally, then enable it in your library. Skills can guide a reply or task. They cannot grant permissions. Upstream scripts and companion files are excluded, so some third-party skills have limited functionality. In **Updates**, compare changes before updating a skill or restoring an earlier copy. Star ratings stay local.
+
+[Propose a skill](https://github.com/l9v42/PurrDock/issues/new?template=skill.yml) · [Vote on proposals](https://github.com/l9v42/PurrDock/issues?q=is%3Aissue+label%3Askill) · [See the reviewed list](workshop.json)
+
+## About this preview
+
+The [tour](https://l9v42.github.io/PurrDock/) follows a real Windows session using a demo project and a local Qwen model. Some waits are shortened. The numbers shown describe that run. The [video](https://l9v42.github.io/PurrDock/media/PurrDock-0.3.0.mp4) and [English captions](media/PurrDock-0.3.0.en.vtt) are in this repository.
+
+The desktop implementation is maintained privately. This repository is for releases, documentation, media and community contributions. Web lookups, model discovery, skill searches and update checks contact external services.
+
+[Report a problem](https://github.com/l9v42/PurrDock/issues/new) with your OS, engine, model format and steps to reproduce it. Remove personal paths, credentials and private content before posting.

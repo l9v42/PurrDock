@@ -3,193 +3,486 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf6ff">
-  <title>PurrDock — A local-first workspace for AI models</title>
-  <meta name="description" content="Watch the 80-second PurrDock tour and get the v0.2.5 desktop preview for Windows, macOS or Linux.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eaf4ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1c39" media="(prefers-color-scheme: dark)">
+  <title>PurrDock · Desktop tour</title>
+  <meta name="description" content="See PurrDock run a local model, write a Python file and check it on disk. Watch the 80-second tour or get the current desktop preview for Windows, macOS and Linux.">
+  <meta property="og:title" content="PurrDock · Local AI for chat and code">
+  <meta property="og:description" content="Watch the 80-second desktop tour. Explore local models, live performance, project tools and skills.">
+  <meta property="og:image" content="https://l9v42.github.io/PurrDock/media/poster-0.3.0.jpg">
+  <meta property="og:image:alt" content="Tommy waving from behind his laptop on the PurrDock desktop tour poster.">
   <link rel="icon" href="media/cat.png" type="image/png">
+  <link rel="preload" href="media/poster-0.3.0.jpg" as="image">
   <style>
+    :root {
+      color-scheme: light;
+      --canvas: #eaf4ff;
+      --sky: #fcfdff;
+      --glow: #b6dafe;
+      --wave: .52;
+      --ink: #0e254a;
+      --quiet: #425f81;
+      --line: #28467524;
+      --glass: #ffffffad;
+      --edge: #fffe;
+      --shadow: #17458138;
+      --hover: #4176c11a;
+      --selected: #d3e8ff;
+      --accent: #0559bc;
+      --action: #0461cc;
+      --action-light: #1373d9;
+      --reflect: #ffffff8a;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #0b1c39;
+      --sky: #112949;
+      --glow: #173c70;
+      --wave: .72;
+      --ink: #f3f8ff;
+      --quiet: #b9cee8;
+      --line: #adcfff32;
+      --glass: #10284dd9;
+      --edge: #b6d8ff42;
+      --shadow: #020b1a6b;
+      --hover: #a7d6ff19;
+      --selected: #264976;
+      --accent: #9bd6ff;
+      --reflect: #bcdcff17;
+    }
     * { box-sizing: border-box }
     body {
       margin: 0;
-      color: #102749;
-      font: 1rem/1.5 system-ui, sans-serif;
-      background:
-        radial-gradient(ellipse at 87% 68%, #99c9ff80, transparent 53%),
-        radial-gradient(ellipse at 32% 110%, #d2f3ff, transparent 54%),
-        linear-gradient(120deg, #f8fcff 10%, #edf6ff 55%, #dbeaff);
-    }
-    .page {
-      width: min(91%, 1460px);
       min-height: 100vh;
       min-height: 100svh;
-      margin: auto;
-      display: grid;
-      grid-template-rows: auto 1fr;
-      padding-bottom: clamp(32px, 8vh, 100px);
+      color: var(--ink);
+      background: radial-gradient(ellipse at 75% 82%, var(--glow), transparent 65%),
+                  linear-gradient(160deg, var(--sky), var(--canvas) 65%);
+      font: 1rem/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     }
-    header, .brand, .actions, .button, figcaption {
+    .waves {
+      pointer-events: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      z-index: -1;
+      width: 100%;
+      height: 66vh;
+      opacity: var(--wave);
+    }
+    [data-theme="dark"] .waves {
+      mask-image: linear-gradient(black 54%, #0007 90%, #0004);
+    }
+    .symbols { position: absolute; width: 0; height: 0 }
+    .icon {
+      width: 1.15rem;
+      height: 1.15rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+    a { color: inherit; text-decoration: none }
+    button {
+      font: inherit;
+      border: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+    [hidden] { display: none !important }
+    .page {
+      width: min(94%, 87rem, max(67rem, 160vh));
+      margin: auto;
+      padding: clamp(1rem, 3.6vh, 3rem) 0 1.5rem;
+    }
+    .top, .brand, .actions, .control, .transport, .heading, .foot, .progress-label {
       display: flex;
       align-items: center;
-      gap: 12px;
     }
-    header {
-      padding: 24px 0;
-      justify-content: space-between;
-      border-bottom: 1px solid #264d841c;
-    }
-    .brand { font-size: 1.55rem; font-weight: 750; letter-spacing: -.05em }
-    .brand img { width: 52px; height: 52px; object-fit: contain }
-    .version { color: #325073; font-size: .9rem; font-weight: 550 }
-    .version b { color: #0c56be; margin-left: .35em }
-    main {
-      display: grid;
-      grid-template-columns: 35fr 65fr;
-      gap: 4%;
-      align-items: center;
-      padding: 54px 0;
-    }
+    .top, .transport, .heading, .foot { justify-content: space-between }
+    .top { gap: .75rem; margin-bottom: clamp(1.25rem, 4vh, 3rem) }
+    .brand { gap: .65rem }
+    .brand img { width: 3rem; height: 3rem; object-fit: contain }
+    .brand strong { font-size: 1.55rem; font-weight: 750; letter-spacing: -.055em }
     h1 {
-      margin: 0;
-      font-size: clamp(3rem, 5.3vw, 5.35rem);
-      line-height: 1.04;
-      font-weight: 750;
-      letter-spacing: -.065em;
+      font-size: 1rem;
+      font-weight: 550;
+      margin: 0 0 0 .45rem;
+      padding: .08rem 0 .08rem 1rem;
+      border-left: 1px solid var(--line);
+      color: var(--quiet);
+      letter-spacing: -.02em;
     }
-    h1 span { color: #095ed2; display: block }
-    p { margin: 0; color: #3e5776 }
-    .intro {
-      max-width: 37ch;
-      margin: 1.4em 0 1.7em;
-      font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-      line-height: 1.6;
-      letter-spacing: -.015em;
-      text-wrap: pretty;
-    }
-    .actions { flex-wrap: wrap }
-    .button {
+    .actions { gap: .45rem }
+    .control {
       justify-content: center;
-      min-height: 50px;
-      padding: 12px 19px;
-      background: #ffffffc9;
-      border: 1px solid #c5d8ee;
-      border-radius: 14px;
-      color: #12355f;
-      font-weight: 650;
-      text-decoration: none;
-      box-shadow: 0 3px 7px #103d730a;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      border-radius: 50%;
+      transition: background-color .16s ease, box-shadow .16s ease;
     }
-    .primary {
-      background: linear-gradient(#1776ec, #0758c4);
+    .control:not(.download):hover, .chapter:hover { background-color: var(--hover) }
+    .control:disabled { opacity: .35; cursor: default; background: none }
+    .link, .download {
+      gap: .5rem;
+      font-size: .94rem;
+      font-weight: 600;
+      padding: 0 .85rem;
+      letter-spacing: -.015em;
+      border-radius: 2rem;
+    }
+    .download {
       color: white;
-      border-color: #095ec7;
-      box-shadow: inset 0 1px #ffffff47, 0 7px 17px #095dc631;
+      padding-inline: 1.25rem;
+      background: linear-gradient(165deg, var(--action-light), var(--action));
+      box-shadow: inset 0 1px 2px #ffffff57, 0 4px 12px #0051b52e;
     }
-    .button:hover { filter: brightness(.94) }
-    :focus-visible { outline: 3px solid #153f8b; outline-offset: 4px }
-    .platforms { margin-top: 18px; font-size: .875rem }
-    figure {
+    .download:hover { box-shadow: inset 0 1px 2px #fff8, 0 4px 16px #0051b54d }
+    [data-theme="dark"] .moon,
+    :root:not([data-theme="dark"]) .sun { display: none }
+    main {
       min-width: 0;
-      margin: 0;
-      padding: clamp(7px, 1vw, 16px);
-      background: linear-gradient(140deg, #fffe, #ffffff69);
-      border: 1px solid #fff;
-      border-radius: 26px;
-      box-shadow: 0 32px 72px -22px #1a5cad4a, 0 3px 10px #19447f0d;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(16rem, 23vw, 20rem);
+      gap: .5rem;
+      padding: .75rem;
+      border: 1px solid var(--edge);
+      background: linear-gradient(145deg, var(--reflect), transparent 50%), var(--glass);
+      border-radius: 1.875rem;
+      box-shadow: 0 1.5rem 4rem -1.5rem var(--shadow), inset 0 1px var(--reflect);
+      backdrop-filter: blur(26px) saturate(130%);
     }
+    figure { min-width: 0; margin: 0; position: relative }
     video {
       display: block;
       width: 100%;
+      height: auto;
       aspect-ratio: 16 / 9;
-      border-radius: 16px;
+      border-radius: 1.2rem;
       background: #102749;
+      box-shadow: 0 1px 4px #08163318;
     }
-    figcaption {
-      justify-content: space-between;
-      padding: 14px 8px 3px;
-      color: #395570;
-      font-size: .875rem;
+    video:fullscreen { border-radius: 0 }
+    .transport { padding: .75rem .45rem .1rem .7rem; gap: .4rem }
+    .progress-label { gap: .9rem; min-width: 0 }
+    .counter {
+      color: var(--quiet);
+      font-size: .8rem;
+      letter-spacing: .03em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    figcaption strong { color: #163a66; white-space: nowrap }
-    @media (max-width: 1100px) {
-      .button { padding-inline: 14px; font-size: .94rem; gap: 8px }
-      figcaption { flex-wrap: wrap; gap: 3px 14px }
+    #title { font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 650; letter-spacing: -.03em }
+    .transport .actions { gap: .05rem }
+    #share { position: relative; margin-left: .5rem }
+    #share::before {
+      content: "";
+      position: absolute;
+      left: -.25rem;
+      height: 1.2rem;
+      background: var(--line);
+      width: 1px;
     }
-    @media (max-width: 960px) {
-      .page { width: min(92%, 760px); padding-bottom: 0 }
-      header { padding: 16px 0 }
-      main { grid-template-columns: 1fr; gap: 30px; padding: 42px 0 }
-      .copy { text-align: center }
-      h1 { font-size: clamp(2.6rem, 8vw, 4rem) }
-      h1 span { display: inline }
-      .intro { margin: 18px auto 24px; max-width: 48ch }
-      .actions { justify-content: center }
-      .platforms { margin-top: 13px }
+    .notice { margin: .65rem .75rem; font-size: .95rem; overflow-wrap: anywhere }
+    .notice.temporary {
+      position: absolute;
+      bottom: 3.75rem;
+      right: .6rem;
+      background: var(--canvas);
+      border: 1px solid var(--edge);
+      border-radius: .75rem;
+      padding: .6rem .9rem;
+      box-shadow: 0 .4rem 1rem #04132836;
+      pointer-events: none;
     }
-    @media (max-width: 520px) {
-      .brand { gap: 7px; font-size: 1.22rem }
-      .brand img { width: 40px; height: 40px }
-      .version { font-size: .8rem; text-align: right }
-      .version b, h1 span { display: block }
-      main { padding: 32px 0 }
-      .actions { gap: 8px }
-      .button { padding-inline: 11px }
-      .platforms { font-size: .81rem }
-      figure { border-radius: 19px }
-      video { border-radius: 12px }
-      figcaption { padding: 10px 7px 5px; font-size: .8rem }
+    .notice a, .foot a { text-decoration: underline; text-underline-offset: .25em }
+    .chapters {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: .25rem .25rem .25rem .5rem;
+    }
+    .heading { padding: .4rem .8rem .85rem; gap: .25rem }
+    h2 { font-size: 1.18rem; font-weight: 660; letter-spacing: -.03em; margin: 0 }
+    .duration { font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--quiet) }
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-auto-rows: 1fr;
+      gap: .125rem;
+      flex: 1;
+    }
+    .chapter {
+      display: grid;
+      align-items: center;
+      height: 100%;
+      min-height: 2.25rem;
+      grid-template-columns: 2.15rem minmax(0, 1fr) auto;
+      gap: .5rem;
+      padding: .35rem .8rem;
+      border-radius: .8rem;
+      font-size: .94rem;
+      font-weight: 500;
+      letter-spacing: -.015em;
+      transition: background-color .16s ease;
+    }
+    time { color: var(--quiet); font-variant-numeric: tabular-nums; font-size: .815rem }
+    .chapter[aria-current] {
+      color: var(--accent);
+      font-weight: 650;
+      background: var(--selected);
+      box-shadow: inset 0 0 0 1px var(--hover);
+    }
+    .chapter[aria-current] time { color: inherit }
+    .chapter[aria-current]::after {
+      content: "";
+      border: .32rem solid transparent;
+      border-left: .5rem solid currentColor;
+      border-right: 0;
+      filter: drop-shadow(0 1px 3px var(--hover));
+    }
+    .foot {
+      gap: .75rem;
+      margin: 1.35rem .75rem 0;
+      color: var(--ink);
+      font-size: .89rem;
+      flex-wrap: wrap;
+    }
+    .foot a:hover, .notice a:hover { text-decoration-thickness: 2px }
+    .foot .details { display: inline-flex; gap: .5rem; align-items: center }
+    .foot .icon { width: 1rem; height: 1rem }
+    @media (max-width: 67rem) {
+      .page { width: min(94%, 54rem) }
+      main { grid-template-columns: minmax(0, 1fr) }
+      .chapters { padding: .75rem 0 0; border-top: 1px solid var(--line) }
+      ol { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); grid-auto-flow: column }
+      .chapter { min-height: 2.875rem }
+      .foot { justify-content: center; margin-inline: 0; text-align: center }
+      .foot .details { flex-wrap: wrap; justify-content: center }
+    }
+    @media (max-width: 44rem) {
+      .page { padding-top: .75rem }
+      .top { margin-bottom: 1rem }
+      .brand { gap: .375rem }
+      .brand strong { font-size: 1.28rem }
+      .brand img { width: 2.375rem; height: 2.375rem }
+      h1, .link span, .download span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .link { padding: 0 }
+      .download { padding-inline: 1rem }
+      .actions { gap: .15rem }
+      main { padding: .5rem; border-radius: 1.35rem; gap: .25rem }
+      video { border-radius: .875rem }
+      .transport { padding: .5rem 0 .1rem .5rem }
+      .progress-label { display: block }
+      .counter { display: block; font-size: .72rem }
+      ol { display: block }
+      .foot { font-size: .82rem }
+    }
+    @media (max-width: 24rem) {
+      .brand img { width: 1.8rem; height: 1.8rem }
+      .brand strong { font-size: 1.1rem }
+      .download { padding-inline: .5rem }
+      .top { gap: .25rem }
+      .actions { gap: 0 }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important }
     }
   </style>
 </head>
 <body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1a9 9 0 1 0 9.9 9.9Z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-5 0 4-4 2-2a4.3 4.3 0 0 1 6 6l-3 3m-3 1-4 4-2 2a4.3 4.3 0 0 1-6-6l3-3"/></symbol>
+    <symbol id="cc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 10a2.6 2.6 0 1 0 0 4m7-4a2.6 2.6 0 1 0 0 4"/></symbol>
+  </svg>
+  <svg aria-hidden="true" class="waves" viewBox="0 0 1440 600" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="tide" x1="0" x2="1" y1="0" y2=".6">
+        <stop stop-color="#6553e5" stop-opacity=".5"/><stop offset=".48" stop-color="#077ddc" stop-opacity=".2"/><stop offset="1" stop-color="#4ccfff" stop-opacity=".6"/>
+      </linearGradient>
+      <linearGradient id="foam" x1="0" x2="0" y1=".1" y2="1">
+        <stop stop-color="#e4faff" stop-opacity=".7"/><stop offset="1" stop-color="#62baff" stop-opacity=".12"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#tide)" stroke="url(#foam)" stroke-width="2">
+      <path d="M-5 95C481 587 753 677 1445 38V605H-5Z"/>
+      <path d="M-5 167C417 499 922 829 1445 208V610H-5Z" opacity=".8"/>
+      <path d="M-5 247C499 106 926 830 1445 351V615H-5Z" opacity=".58"/>
+      <path d="M-5 436C427 212 627 833 1445 107V620H-5Z" opacity=".68"/>
+    </g>
+  </svg>
   <div class="page">
-    <header>
-      <div class="brand"><img src="media/cat.png" alt="" width="52" height="52">PurrDock</div>
-      <div class="version">Desktop preview <b>v0.2.5</b></div>
+    <header class="top">
+      <div class="brand">
+        <img src="media/cat.png" width="48" height="48" alt="">
+        <strong>PurrDock</strong>
+        <h1>Desktop tour</h1>
+      </div>
+      <div class="actions">
+        <button type="button" class="control" id="theme" hidden aria-label="Switch to dark theme">
+          <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg>
+          <svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+        <a class="control link" href="https://github.com/l9v42/PurrDock" title="PurrDock on GitHub">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3a4 4 0 0 1 .8-2.7C6.5 15 3 14 3 8.5a5 5 0 0 1 1.4-3.4A4.9 4.9 0 0 1 4.5 2S5.7 1.6 8.2 3.3a13 13 0 0 1 7.6 0C18.3 1.6 19.5 2 19.5 2a4.9 4.9 0 0 1 .1 3.1A5 5 0 0 1 21 8.5c0 5.5-3.5 6.5-6.8 6.8A4 4 0 0 1 15 18v3M9 19c-3 1-4.3-.4-5.3-2.2L2 15.5"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="control download" href="https://github.com/l9v42/PurrDock/releases/tag/v0.2.5">
+          <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+          Download<span> v0.2.5</span>
+        </a>
+      </div>
     </header>
     <main>
-      <div class="copy">
-        <h1>Your models. <span>Your desktop.</span></h1>
-        <p class="intro">PurrDock brings your AI models, chats and code into one local-first workspace. Watch a response take shape, save a new web project and review edits to existing files.</p>
-        <div class="actions">
-          <a class="button primary" href="#film" id="play">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 3 14Z"/></svg>
-            Play tour · 1:20
-          </a>
-          <a class="button" href="https://github.com/l9v42/PurrDock/releases/tag/v0.2.5">
-            Get v0.2.5
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
-          </a>
-        </div>
-        <p class="platforms">Unsigned builds for Windows, macOS and Linux</p>
-      </div>
       <figure>
-        <video id="film" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="PurrDock desktop tour" aria-describedby="details">
-          <source src="media/PurrDock-0.2.4.mp4" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="media/PurrDock.vtt" default>
-          <a href="media/PurrDock-0.2.4.mp4">Open the PurrDock tour (MP4)</a>
+        <video id="film" controls playsinline preload="metadata" width="1920" height="1080"
+               poster="media/poster-0.3.0.jpg" aria-label="PurrDock desktop tour" aria-describedby="details">
+          <source src="media/PurrDock-0.3.0.mp4" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="media/PurrDock-0.3.0.en.vtt">
+          <a href="media/PurrDock-0.3.0.mp4">Open the PurrDock tour</a>
         </video>
-        <figcaption id="details">
-          <strong>English captions</strong>
-          <span>This tour uses demo data and simulates installation.</span>
+        <figcaption class="transport">
+          <div class="progress-label">
+            <span class="counter" id="position">01 / 11</span>
+            <strong id="title">Meet PurrDock</strong>
+          </div>
+          <div class="actions" id="transport" hidden>
+            <button type="button" class="control" id="previous" title="Previous chapter" aria-label="Previous chapter" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#back"/></svg>
+            </button>
+            <button type="button" class="control" id="next" title="Next chapter" aria-label="Next chapter">
+              <svg class="icon" aria-hidden="true"><use href="#forward"/></svg>
+            </button>
+            <button type="button" class="control" id="share" title="Copy chapter link" aria-label="Copy chapter link">
+              <svg class="icon" aria-hidden="true"><use href="#link"/></svg>
+            </button>
+          </div>
         </figcaption>
+        <p id="notice" class="notice" role="status" hidden></p>
       </figure>
+      <nav class="chapters" aria-labelledby="chapters-title">
+        <div class="heading">
+          <h2 id="chapters-title">Chapters</h2>
+          <span class="duration">1:20</span>
+        </div>
+        <ol>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=0" aria-current="step"><time datetime="PT0S">0:00</time>Meet PurrDock</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=4"><time datetime="PT4S">0:04</time>Desktop setup</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=12"><time datetime="PT12S">0:12</time>Model library</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=20"><time datetime="PT20S">0:20</time>Storage &amp; startup</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=28"><time datetime="PT28S">0:28</time>Reasoning controls</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=36"><time datetime="PT36S">0:36</time>Live generation</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=44"><time datetime="PT44S">0:44</time>Code workspace</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=52"><time datetime="PT52S">0:52</time>Files &amp; actions</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=60"><time datetime="PT60S">1:00</time>Skill gallery</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=68"><time datetime="PT68S">1:08</time>Command palette</a></li>
+          <li><a class="chapter" href="media/PurrDock-0.3.0.mp4#t=76"><time datetime="PT76S">1:16</time>Get PurrDock</a></li>
+        </ol>
+      </nav>
     </main>
+    <footer class="foot">
+      <span class="details" id="details"><svg class="icon" aria-hidden="true"><use href="#cc"/></svg>English audio and captions <a href="media/PurrDock-0.3.0.mp4">Open MP4</a></span>
+      <span>Unsigned preview for Windows, macOS and Linux</span>
+    </footer>
   </div>
   <script>
+    const theme = document.getElementById('theme');
+    const preferred = window.matchMedia('(prefers-color-scheme: dark)');
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      theme.title = 'Switch to ' + (dark ? 'light' : 'dark') + ' theme';
+      theme.setAttribute('aria-label', theme.title);
+    }
+    setTheme(preferred.matches);
+    theme.hidden = false;
+    theme.addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
+    preferred.addEventListener?.('change', event => setTheme(event.matches));
+
     const film = document.getElementById('film');
-    const play = document.getElementById('play');
-    play.addEventListener('click', event => {
-      if (play.hash !== '#film') return;
-      event.preventDefault();
-      film.focus({preventScroll: true});
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const notice = document.getElementById('notice');
+    const chapters = [...document.querySelectorAll('.chapter')];
+    const starts = chapters.map(link => Number(link.hash.slice(3)));
+    let active = 0;
+    let timer;
+    function announce(text, transient = false) {
+      clearTimeout(timer);
+      notice.classList.toggle('temporary', transient);
+      notice.textContent = text;
+      notice.hidden = false;
+      if (transient) timer = setTimeout(() => { notice.hidden = true }, 2500);
+    }
+    function sync(time) {
+      let index = 0;
+      while (index + 1 < starts.length && starts[index + 1] <= time) index++;
+      if (active === index) return;
+      chapters[active].removeAttribute('aria-current');
+      active = index;
+      chapters[index].setAttribute('aria-current', 'step');
+      document.getElementById('position').textContent = String(index + 1).padStart(2, '0') + ' / ' + chapters.length;
+      document.getElementById('title').textContent = chapters[index].lastChild.textContent;
+      previous.disabled = !index;
+      next.disabled = index === starts.length - 1;
+    }
+    function seek(index, play) {
+      if (index < 0 || index >= starts.length) return;
+      film.currentTime = starts[index];
+      sync(starts[index]);
+      if (!play) return;
       film.scrollIntoView({block: 'nearest'});
-      film.play().catch(() => {
-        if (film.error) {
-          play.href = 'media/PurrDock-0.2.4.mp4';
-          play.textContent = 'Open MP4';
-        }
+      film.play().catch(error => {
+        if (error.name === 'NotAllowedError') announce('Press play in the video to start this chapter.', true);
+      });
+    }
+    function followLink() {
+      const index = starts.findIndex(start => location.hash === '#t=' + start);
+      if (index >= 0) seek(index, false);
+    }
+    chapters.forEach((link, index) => {
+      link.href = '#t=' + starts[index];
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        seek(index, true);
       });
     });
+    previous.addEventListener('click', () => seek(active - 1, true));
+    next.addEventListener('click', () => seek(active + 1, true));
+    document.getElementById('share').addEventListener('click', async () => {
+      const url = new URL(location.href);
+      url.hash = 't=' + starts[active];
+      try {
+        await navigator.clipboard.writeText(url.href);
+        announce('Chapter link copied.', true);
+      } catch {
+        announce(url.href);
+      }
+    });
+    film.addEventListener('timeupdate', () => sync(film.currentTime));
+    film.addEventListener('seeking', () => sync(film.currentTime));
+    function filmError() {
+      announce('Playback is unavailable. Try opening the MP4 below.');
+    }
+    film.addEventListener('error', filmError);
+    film.querySelector('source').addEventListener('error', filmError);
+    if (film.error) filmError();
+    document.getElementById('transport').hidden = false;
+    window.addEventListener('hashchange', followLink);
+    followLink();
   </script>
 </body>
 </html>
