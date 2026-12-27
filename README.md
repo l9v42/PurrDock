@@ -18,15 +18,27 @@ PurrDock brings a model library, a chat and a project editor to one desktop wind
 
 ## Download PurrDock
 
-The tour shows **PurrDock 0.3.0**. Its installers are undergoing final checks. The current public preview below is 0.2.5. Some features shown in the tour are new in 0.3.0.
+[**Get PurrDock 0.3.1**](https://l9v42.github.io/PurrDock/#downloads) or choose a file below.
 
-| Platform | Preview 0.2.5 |
-| --- | --- |
-| Windows x64 | [Setup wizard](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-windows-x64-setup.exe) · [Portable ZIP](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-windows-x64.zip) |
-| macOS | [Apple silicon](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-macos-arm64.zip) · [Intel](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-macos-x64.zip) |
-| Linux x64 | [Compressed archive](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-linux-x64.tar.gz) |
+| Platform | Installer | Archive |
+| --- | --- | --- |
+| Windows x64 | [Setup wizard](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-windows-x64-setup.exe) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-windows-x64.zip) |
+| macOS · Apple silicon | [Apple silicon PKG](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-macos-arm64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-macos-arm64.zip) |
+| macOS · Intel | [Intel PKG](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-macos-x64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-macos-x64.zip) |
+| Ubuntu 24.04 x64 | [DEB package](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-linux-x64.deb) | [Linux tar.gz](https://github.com/l9v42/PurrDock/releases/download/v0.3.1/PurrDock-linux-x64.tar.gz) |
 
-These are unsigned preview builds. The macOS apps have no Apple notarization. Compare your download with its SHA-256 file on the [release page](https://github.com/l9v42/PurrDock/releases/tag/v0.2.5). The Windows installer needs WebView2. Inference engines, weights and optional tools are separate downloads. Availability depends on your platform, hardware and model.
+These are unsigned preview builds. The macOS apps have no Apple notarization. Compare your download with its SHA-256 file on the [release page](https://github.com/l9v42/PurrDock/releases/tag/v0.3.1). The Windows installer needs WebView2. Inference engines, weights and optional tools are separate downloads. Availability depends on your platform, hardware and model.
+
+<details>
+<summary><strong>Install, update or repair PurrDock</strong></summary>
+
+- **Windows** · Close PurrDock and run the setup wizard. Keep the existing location for updates. Rerunning the same installer repairs missing program files, including `python312.dll`. For the ZIP, extract the entire folder before opening `PurrDock.exe`. The `_internal` folder must stay beside it.
+- **Mac** · In **About This Mac**, look for **Chip** (Apple silicon) or **Processor** (Intel). The matching PKG installs PurrDock in Applications. macOS may block this unsigned preview.
+- **Ubuntu 24.04** · From the directory containing the DEB, run `sudo apt install ./PurrDock-linux-x64.deb`. Open PurrDock from Applications or run `purrdock` in a desktop terminal.
+
+To check a download, compare its SHA-256 with the matching `.sha256` file from the [release](https://github.com/l9v42/PurrDock/releases/tag/v0.3.1). Use `Get-FileHash` in Windows PowerShell, `shasum -a 256` on macOS or `sha256sum` on Ubuntu, followed by the filename.
+
+</details>
 
 ## Start with a model
 
