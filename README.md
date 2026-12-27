@@ -18,15 +18,11 @@ PurrDock brings a model library, a chat and a project editor to one desktop wind
 
 ## Download PurrDock
 
-The tour shows **PurrDock 0.3.0**. Its installers are undergoing final checks. The current public preview below is 0.2.5. Some features shown in the tour are new in 0.3.0.
+**PurrDock 0.3.1** · Windows, macOS (Apple silicon and Intel) and Ubuntu 24.04 x64
 
-| Platform | Preview 0.2.5 |
-| --- | --- |
-| Windows x64 | [Setup wizard](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-windows-x64-setup.exe) · [Portable ZIP](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-windows-x64.zip) |
-| macOS | [Apple silicon](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-macos-arm64.zip) · [Intel](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-macos-x64.zip) |
-| Linux x64 | [Compressed archive](https://github.com/l9v42/PurrDock/releases/download/v0.2.5/PurrDock-linux-x64.tar.gz) |
+The four installers have passed installation and startup checks. The Windows update also verifies every program file and repairs missing runtime files. We’re checking the distribution files before enabling the direct download links.
 
-These are unsigned preview builds. The macOS apps have no Apple notarization. Compare your download with its SHA-256 file on the [release page](https://github.com/l9v42/PurrDock/releases/tag/v0.2.5). The Windows installer needs WebView2. Inference engines, weights and optional tools are separate downloads. Availability depends on your platform, hardware and model.
+[View releases](https://github.com/l9v42/PurrDock/releases) · [Watch the desktop tour](https://l9v42.github.io/PurrDock/)
 
 ## Start with a model
 
