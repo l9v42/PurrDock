@@ -6,9 +6,17 @@
 
 [Releases](https://github.com/l9v42/PurrDock/releases) · [Community Workshop](#community-workshop) · [Discussions](https://github.com/l9v42/PurrDock/discussions) · [Report an issue](https://github.com/l9v42/PurrDock/issues/new)
 
-![PurrDock desktop with its animated cat companion and a sample local model](media/desktop.png)
+[![Watch the PurrDock launch film](media/preview.gif)](https://github.com/l9v42/PurrDock/releases/download/tours/PurrDock-Launch.mp4)
+
+**[Watch the 90-second film with sound · English · 1080p](https://github.com/l9v42/PurrDock/releases/download/tours/PurrDock-Launch.mp4)**
 
 </div>
+
+## From the first launch to your first project
+
+| ![The PurrDock Windows installer](media/installer.png) | ![Chat and Code in the desktop app](media/code.png) |
+|:---|:---|
+| **Choose a location** · The Windows installer offers desktop and Start menu shortcuts. | **Change modes** · Move between Chat and Code. Projects keep separate conversation histories. |
 
 ## Take a tour
 
@@ -22,6 +30,10 @@ Both MP4 tours have English narration and captions. The demonstrations use examp
 ## Start with your hardware
 
 Open **Library → Discover models** to compare memory estimates, select a drive and inspect a source before downloading. Already have a collection? Use **Add folder** to register files in place. Model weights stay separate from the desktop app.
+
+![Choosing a disk while reserving space for active transfers](media/storage.png)
+
+PurrDock compares local drives, checks available space and reserves room for running downloads. Linked folders are rescanned when you open Library. Each multi-part model stays together.
 
 | ![Model discovery and estimated memory fit](media/models.png) | ![Reasoning and generation settings](media/reasoning.png) |
 |:---|:---|
@@ -50,7 +62,7 @@ The offline gallery includes 18 optional skills across seven categories, includi
 
 Use a managed engine with tool support. Choose a project, type **/persistent** followed by a task, and review the step limit and permissions. You can pause a mission. Proposed edits require approval. Project checks can run project code with your account's permissions. Use a disposable folder for your first test.
 
-NOCA is optional. Its virtual desktop integration requires a configured Windows WSL environment and a separate sandbox. The app does not set up a virtual machine or give a model unrestricted access to the host.
+**PawSpace** separates a configured WSL virtual desktop from optional Windows controls. Opening a supported app or sharing a supported window requires approval. The VirtualBox manager is separate. It requires VirtualBox and an Ubuntu installation image. You finish guest setup yourself. Save and resume the dedicated machine without copying account details into PurrDock.
 
 ## About this repository
 
