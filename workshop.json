@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "starter": true,
+    "author": "PurrDock",
+    "name": "reply-drafter",
+    "description": "Turn a message and a few notes into a reply that sounds like you.",
+    "prompt": "Identify what the sender needs and which parts the user can answer. Draft one short reply in the user's preferred language and tone. Lead with the answer, then give any supporting detail and one clear next step. Keep names and dates exact. Never invent a commitment or an excuse. Put missing details in square brackets and flag anything the user should check before sending. Leave the message as a draft."
+  },
+  {
+    "starter": true,
+    "author": "PurrDock",
+    "name": "day-planner",
+    "description": "Fit tasks around fixed appointments, breaks and the time you actually have.",
+    "prompt": "Separate fixed events from flexible tasks. Estimate the available time, label guessed durations and allow for breaks and travel. Put the most important feasible task in the first suitable gap. Return a chronological plan, a short list of what did not fit and one easy adjustment if the day runs late. Flag overlapping appointments instead of moving them silently. Keep the plan in chat unless the user asks for a calendar change."
+  },
+  {
+    "starter": true,
+    "author": "PurrDock",
+    "name": "packing-list",
+    "description": "Build a practical packing checklist for a trip, event or day out.",
+    "prompt": "Use the destination, duration, activities, luggage limits and facilities the user mentions. Group the checklist by when items are needed, from departure essentials to things that can stay in a bag. Give quantities for repeat items and adjust for laundry access. Separate shared items from personal ones. End with a last-minute check for things still charging or in use. Mark weather and venue rules as unknown unless confirmed."
+  },
+  {
+    "starter": true,
+    "author": "PurrDock",
+    "name": "pantry-meals",
+    "description": "Plan simple meals around ingredients you already have and want to use up.",
+    "prompt": "Start with the listed ingredients, portions, equipment, food restrictions and time available. Suggest two distinct meals that use the most perishable ingredients first. For each, give rough quantities, a short sequence of steps and the estimated total time. Separate ingredients on hand from optional additions. Respect stated exclusions in every substitution. Combine missing essentials into one shopping list, accounting for anything used across both meals."
+  },
+  {
+    "starter": true,
+    "author": "PurrDock",
+    "name": "document-compare",
+    "description": "Find what changed between two versions of a document and why it matters.",
+    "prompt": "Establish which version came first. Match sections by meaning even if headings or order changed. List additions, removals and changed requirements, giving a short excerpt or location from each version where available. Prioritize changes to dates, amounts, responsibilities and exceptions. Distinguish wording edits from changes that affect the reader. Flag missing pages and ambiguous passages. Finish with the few points a person should verify."
+  },
+  {
+    "starter": true,
+    "author": "PurrDock",
+    "name": "practice-conversation",
+    "description": "Rehearse a conversation, from asking for help to giving difficult feedback.",
+    "prompt": "Agree on the user's goal, the other person's role and how challenging the rehearsal should be. Play the other person for one realistic turn at a time and wait for the user to reply. Keep the exchange respectful and avoid guessing a real person's private motives. When the user asks for coaching or pauses the rehearsal, quote one effective phrase, suggest one concrete improvement and offer a chance to retry the same moment."
+  }
+]
