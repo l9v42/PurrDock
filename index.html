@@ -563,6 +563,7 @@
       film.currentTime = starts[index];
       sync(starts[index]);
       if (!play) return;
+      history.replaceState(null, '', '#t=' + starts[index]);
       film.scrollIntoView({block: 'nearest'});
       film.play().catch(error => {
         if (error.name === 'NotAllowedError') announce('Press play in the video to start this chapter.', true);
