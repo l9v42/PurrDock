@@ -18,16 +18,16 @@ PurrDock brings a model library, a chat and a project editor to one desktop wind
 
 ## Download PurrDock
 
-[**Get PurrDock 0.4.0**](https://l9v42.github.io/PurrDock/#downloads) or choose a file below.
+[**Get PurrDock 0.4.2**](https://l9v42.github.io/PurrDock/#downloads) or choose a file below.
 
 | Platform | Installer | Archive |
 | --- | --- | --- |
-| Windows x64 | [Setup wizard](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-windows-x64-setup.exe) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-windows-x64.zip) |
-| macOS · Apple silicon | [Apple silicon PKG](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-macos-arm64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-macos-arm64.zip) |
-| macOS · Intel | [Intel PKG](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-macos-x64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-macos-x64.zip) |
-| Ubuntu 24.04 x64 | [DEB package](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-linux-x64.deb) | [Linux tar.gz](https://github.com/l9v42/PurrDock/releases/download/v0.4.0/PurrDock-linux-x64.tar.gz) |
+| Windows x64 | [Setup wizard](https://github.com/l9v42/PurrDock/releases/download/v0.4.2/PurrDock-windows-x64-setup.exe) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.4.2/PurrDock-windows-x64.zip) |
+| macOS · Apple silicon | [Apple silicon PKG](https://github.com/l9v42/PurrDock/releases/download/v0.4.2/PurrDock-macos-arm64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.4.2/PurrDock-macos-arm64.zip) |
+| macOS · Intel | [Intel PKG](https://github.com/l9v42/PurrDock/releases/download/v0.4.2/PurrDock-macos-x64.pkg) | [ZIP archive](https://github.com/l9v42/PurrDock/releases/download/v0.4.2/PurrDock-macos-x64.zip) |
+| Ubuntu 24.04 x64 | [DEB package](https://github.com/l9v42/PurrDock/releases/download/v0.4.2/PurrDock-linux-x64.deb) | [Linux tar.gz](https://github.com/l9v42/PurrDock/releases/download/v0.4.2/PurrDock-linux-x64.tar.gz) |
 
-These are unsigned preview builds. The macOS apps have no Apple notarization. Compare your download with its SHA-256 file on the [release page](https://github.com/l9v42/PurrDock/releases/tag/v0.4.0). The Windows installer needs WebView2. Inference engines, weights and optional tools are separate downloads. Availability depends on your platform, hardware and model.
+These are unsigned preview builds. The macOS apps have no Apple notarization. Compare your download with its SHA-256 file on the [release page](https://github.com/l9v42/PurrDock/releases/tag/v0.4.2). The Windows installer needs WebView2. Inference engines, weights and optional tools are separate downloads. Availability depends on your platform, hardware and model.
 
 <details>
 <summary><strong>Install, update or repair PurrDock</strong></summary>
@@ -36,7 +36,7 @@ These are unsigned preview builds. The macOS apps have no Apple notarization. Co
 - **Mac** · In **About This Mac**, look for **Chip** (Apple silicon) or **Processor** (Intel). The matching PKG installs PurrDock in Applications. macOS may block this unsigned preview.
 - **Ubuntu 24.04** · From the directory containing the DEB, run `sudo apt install ./PurrDock-linux-x64.deb`. Open PurrDock from Applications or run `purrdock` in a desktop terminal.
 
-To check a download, compare its SHA-256 with the matching `.sha256` file from the [release](https://github.com/l9v42/PurrDock/releases/tag/v0.4.0). Use `Get-FileHash` in Windows PowerShell, `shasum -a 256` on macOS or `sha256sum` on Ubuntu, followed by the filename.
+To check a download, compare its SHA-256 with the matching `.sha256` file from the [release](https://github.com/l9v42/PurrDock/releases/tag/v0.4.2). Use `Get-FileHash` in Windows PowerShell, `shasum -a 256` on macOS or `sha256sum` on Ubuntu, followed by the filename.
 
 </details>
 
@@ -44,7 +44,7 @@ To check a download, compare its SHA-256 with the matching `.sha256` file from t
 
 1. Open **Library**. Register a model you already have, browse Hugging Face or connect a local server. Check the engine, file format and free space before downloading. Supported transfers can resume and verify checksums.
 2. Start a model. Select the model name below the message box to change reasoning or review the context window. The maximum a model supports can exceed what fits on your computer. Long context takes more time and memory.
-3. Type your request. Expand the live monitor to see speed, first token, memory and elapsed time. An ≈ marks an estimate. Use **Updates** to check available versions of the app and supported engines.
+3. Type your request. In **Auto**, a text request can start the selected model once enough memory is available. You can cancel a queued message without losing the draft. Expand the live monitor to see speed, first token, memory and elapsed time. An ≈ marks an estimate. Use **Updates** to check available versions of the app and supported engines.
 
 | [![PurrDock in the light theme](media/finish-0.3.0.png)](media/finish-0.3.0.png) | [![PurrDock in the night theme](media/ready-0.3.0.png)](media/ready-0.3.0.png) |
 | --- | --- |
@@ -52,7 +52,7 @@ To check a download, compare its SHA-256 with the matching `.sha256` file from t
 
 ## From a request to a file
 
-Open **Code** with an existing folder or clone a GitHub repository locally. In **Auto**, a request for a new program can start a project on your Desktop. Stay in the same conversation for follow-up edits. To try a change separately, isolate the latest commit of a supported repository. The copy leaves your uncommitted changes behind and has no remote.
+Use **Chat** or **Code** with an existing folder or clone a GitHub repository locally. In **Auto**, a request for a new program can start a project on your Desktop. Stay in the same conversation for follow-up edits. To try a change separately, isolate the latest commit of a supported repository. The copy leaves your uncommitted changes behind and has no remote.
 
 Try these messages in order with a compatible local model.
 
@@ -64,11 +64,17 @@ Open **Tool calls** to see what the agent read, wrote and checked. Inspect the r
 
 > Add a test for 3,661 seconds and run the tests.
 
-You can also ask for two independent reviews. The local model looks for logic errors and missing test cases in separate passes. In **Code**, direct requests to run a supported project script or test suite can work with the model stopped. The transcript shows the command result, including failures. Stop an active task from the conversation.
+You can also ask for two independent reviews. The local model looks for logic errors and missing test cases in separate passes. In either mode, direct requests to run a supported project script or test suite can work with the model stopped or loading. The transcript shows the command result, including failures. Stop an active task from the conversation.
 
 | [![PurrDock showing the verified write and Python syntax check](media/changes-0.3.0.png)](media/changes-0.3.0.png) | [![The saved timer.py open in the built-in editor](media/editor-0.3.0.png)](media/editor-0.3.0.png) |
 | --- | --- |
 | **Trace the work** · Expand each step, including failed attempts. | **Inspect the result** · Read, search and edit the project in place. |
+
+### Try a note on Windows
+
+With desktop controls enabled, ask “Open Notepad and write a short poem about the hills of Moldova.” The conversation shows the saved file and whether PurrDock could confirm the editor opened it. Follow up with “Add a final stanza to the poem” in the same conversation. If you have saved your own edits, reload the changed note first.
+
+To save an exact line without a model, try “Open Notepad and write exactly « The train leaves at eight. »” The activity meter shows the time spent on local actions.
 
 ### Choose how the agent works
 
@@ -88,7 +94,7 @@ Open **Engines** to see installed versions, model formats and startup controls. 
 
 You can also connect an existing local endpoint such as LM Studio. Connected servers begin in chat mode. Only enable project access for a server you trust. A local endpoint may forward requests elsewhere.
 
-On Windows, install [OpenCode](https://opencode.ai/docs/) from **Updates** or use a compatible installation. With a PurrDock-managed Basalt model, **Code** automatically sends eligible text tasks to OpenCode. It works in a temporary project copy of up to 5 MiB. PurrDock checks the proposed edits, saves backups and reads the files back. The built-in tools handle supported program launches, tests, documents and desktop actions. The activity log identifies which tools ran.
+On Windows, install [OpenCode](https://opencode.ai/docs/) from **Updates** or use a compatible installation. With a PurrDock-managed Basalt model, both modes automatically send eligible text tasks to OpenCode. The Swift adapter also has an experimental OpenCode connection. It works in a temporary project copy of up to 5 MiB. PurrDock checks the proposed edits, saves backups and reads the files back. The built-in tools handle supported program launches, tests, documents and desktop actions. The activity log identifies which tools ran.
 
 </details>
 
